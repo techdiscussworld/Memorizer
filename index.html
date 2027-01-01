@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khutbah Opening Memorizer</title>
+<meta name="claude:search" content="A practice page for memorizing the Arabic khutbah opening, Muqaddimah and Khutbat al-Hajah. Learn it phrase by phrase with word meanings, fade the text, rebuild word order, test recall and loop your own audio. Playful Islamic night themed trainer with sparkles, with English and Hindustani meanings.">
+<link href="https://fonts.googleapis.com/css2?family=Lateef:wght@400;600&family=Amiri:wght@400;700&family=Fredoka:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--card:#fffaf0;--ink:#1d2147;--mut:#625f86;--teal:#0fb5a2;--vio:#6a3df0;--pink:#ff5fa2;--gold:#ffc53d;--soft:#e9fbf7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Fredoka,"Noto Sans Devanagari",system-ui,sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23ffd76a' stroke-opacity='.16'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E"),linear-gradient(165deg,#1b1060,#4a1d96 40%,#0b6e83 80%,#0a8f7c);background-attachment:fixed}
+main{max-width:720px;margin:auto;padding:12px 14px 40px;position:relative;z-index:1}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky i{position:absolute;width:6px;height:6px;background:#ffe9a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.8)}}
+header{text-align:center;color:#fff}header svg{width:100%;max-width:340px;height:92px;display:block;margin:auto}
+.moon{animation:float 5s ease-in-out infinite}.lan{transform-origin:top;transform-box:fill-box;animation:swing 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}@keyframes swing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+h1{font-size:1.7rem;margin:4px 0;font-weight:600;background:linear-gradient(90deg,#ffd76a,#fff6cf,#ff9ec7,#ffd76a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.mut{color:var(--mut);font-size:.88rem}header .mut{color:#d9d3ff}
+.bar{height:12px;border-radius:20px;background:#ffffff2b;margin:8px 0;overflow:hidden}.bar b{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--gold),var(--pink),var(--teal));transition:width .6s}
+button{font:inherit;font-weight:500;background:var(--card);color:var(--ink);border:0;border-radius:999px;padding:9px 15px;cursor:pointer;box-shadow:0 4px 0 #0004;transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}button:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.on{background:linear-gradient(135deg,#ffd76a,#ff9a3d);color:#3a1c00}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0;align-items:center;justify-content:center}
+#modes button.on{background:linear-gradient(135deg,var(--pink),var(--vio));color:#fff}
+#modes button:nth-child(1)::before{content:"💡 "}#modes button:nth-child(2)::before{content:"🌫️ "}#modes button:nth-child(3)::before{content:"🧩 "}#modes button:nth-child(4)::before{content:"🧠 "}#modes button:nth-child(5)::before{content:"🔗 "}
+#secs button:nth-child(1)::before{content:"🌙 "}#secs button:nth-child(2)::before{content:"📖 "}#secs button:nth-child(3)::before{content:"🤲 "}
+#lp::before{content:"🔁 "}#sp::before{content:"🐢 "}#lang::before{content:"🌍 "}#tr::before{content:"🔤 "}
+#pl{background:linear-gradient(135deg,#14d9b5,#0a8fd0);color:#fff;font-size:1.1rem;padding:11px 22px}
+body.playing #pl{animation:pulse 1.2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #3ff5d2cc}100%{box-shadow:0 0 0 16px #3ff5d200}}
+.eq{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:20px;visibility:hidden}.eq i{width:5px;height:100%;border-radius:4px;background:var(--gold);transform-origin:bottom;animation:eq .8s ease-in-out infinite}.eq i:nth-child(2n){animation-delay:-.3s}.eq i:nth-child(3n){animation-delay:-.55s}
+body.playing .eq{visibility:visible}@keyframes eq{50%{transform:scaleY(.25)}}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 10px 30px #0005}
+#stage{border:3px solid var(--gold);border-radius:170px 170px 24px 24px/90px 90px 24px 24px;padding-top:34px;text-align:center;box-shadow:0 0 0 6px #ffffff22,0 0 34px #ffc53d77}
+#stage::before{content:"۞";display:block;font-size:1.8rem;color:#d99a12;line-height:1;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pop{animation:pop .45s ease-out}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+details summary{cursor:pointer;font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.dot{width:27px;height:27px;padding:0;font-size:.7rem;background:#ffffff26;color:#fff;box-shadow:none}
+.dot.k{background:linear-gradient(135deg,#14d9b5,#7be05a);color:#063b2c}.dot.cur{outline:3px solid var(--gold);transform:scale(1.15)}
+.ar{font-family:Amiri,serif;direction:rtl;font-size:2.2rem;line-height:2.2;text-align:center}
+.w{display:inline-block;cursor:pointer;padding:0 7px;border-radius:14px;transition:transform .2s,background .2s}.w:hover{background:var(--soft);transform:translateY(-3px)}.w.sel{background:linear-gradient(135deg,#ffe9a8,#ffc6dd)}
+.w.hid{color:transparent;background:linear-gradient(135deg,#b9a6ff,#8fe8da);margin:0 3px}
+.bank{direction:rtl}.bank button{font-family:Amiri,serif;font-size:1.6rem;background:linear-gradient(135deg,#eee8ff,#dcfbf4)}
+.bad{animation:shake .35s;background:#ffb3b3!important}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+audio{width:100%}
+.spk{position:fixed;z-index:9;pointer-events:none;font-size:20px;animation:fly 1s ease-out forwards}@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#secs{flex-wrap:nowrap;gap:6px}#secs button{font-size:.76rem;padding:7px 8px}.dots{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px 4px}.dot{flex:none}
+.ar{font-family:Lateef,Amiri,serif;font-size:2.9rem;line-height:1.9}.bank button{font-family:Lateef,Amiri,serif;font-size:2.2rem;line-height:1.5;padding:4px 16px}
+.w.hid,.w.hid:hover{position:relative;color:transparent;margin:0 4px;background-color:#8b5cf6;background-image:radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#ffe27a 0 1.5px,transparent 2.5px),radial-gradient(circle,#fff6 0 1px,transparent 2px),linear-gradient(110deg,#7c3aed 20%,#ec4899 38%,#ffd76a 50%,#14b8a6 65%,#7c3aed 85%);background-size:23px 19px,31px 29px,13px 17px,300% 100%;animation:glit 3.5s linear infinite;box-shadow:0 0 14px #ffc53dcc,inset 0 0 0 2px #ffe9a8}
+.w.hid::after{content:"✦";position:absolute;top:-2px;right:2px;font-size:16px;line-height:1;color:#ffc53d;text-shadow:0 0 6px #fff;animation:tw 1.6s ease-in-out infinite}
+.ar .w{line-height:1.35;margin-top:7px;margin-bottom:7px}
+.w.shown{animation:glow 1s ease-out}
+@keyframes glit{to{background-position:46px 38px,-62px 58px,39px -51px,-300% 0}}@keyframes glow{0%{text-shadow:0 0 22px #ffc53d,0 0 8px #ff5fa2;transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b1060"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>@font-face{font-family:Lateef;src:url(lateef.woff2) format("woff2")}</style></head>
+<body><div id="sky" aria-hidden="true"></div><main>
+<header><svg viewBox="0 0 340 92" aria-hidden="true">
+<path fill="#0d0838" opacity=".75" d="M20 92V70h30V45l4-14 4 14v25h40c0-22 30-26 55-36 4-3 12-8 17-19 5 11 13 16 17 19 25 10 55 14 55 36h40V45l4-14 4 14v25h30v22z"/>
+<path class="moon" fill="#ffd76a" d="M105 8a18 18 0 1 0 14 29 15 15 0 0 1-14-29z"/>
+<g class="lan"><path stroke="#ffd76a" d="M255 0v18"/><path fill="#ff9a3d" d="M248 24l7-6 7 6 3 14-10 9-10-9z"/><circle cx="255" cy="33" r="5" fill="#fff3bd"/></g></svg>
+<h1>✨ Khutbah Garden ✨</h1><div class="mut">Listen · Understand · Memorize. <span id="prog"></span></div><div class="bar"><b id="fill"></b></div></header>
+<div class="row" id="secs"></div><div class="dots" id="dots"></div>
+<div class="row" id="modes"></div>
+<div class="row"><button id="lang"></button><button id="tr">Transliteration</button></div>
+<div class="card" id="stage"></div>
+<div class="row"><button id="pl" class="on">▶ Play phrase</button><button id="lp">Repeat: off</button><button id="sp">Speed: 1×</button><button id="pc">▶ Play from section start</button></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="row" style="justify-content:space-between"><button id="prev">← Previous</button><button id="got" class="on">I know this ✓</button><button id="next">Next →</button></div>
+<details class="card"><summary>Fix a phrase's audio timing</summary>
+<p class="mut">Timings were set automatically from the pauses. If a phrase starts or ends in the wrong place, drag the player to the right spot and tap "Start here" or "End here". Your fix is saved.</p>
+<audio id="au" controls preload="auto"></audio>
+<div class="row"><button id="a">Start here</button><button id="b">End here</button><button id="rs">Restore</button><span class="mut" id="ab"></span></div></details>
+<details class="card"><summary>How to finish it in 10 days</summary>
+<p>Learn 4 new phrases a day. Each one: listen 5 times with Repeat on, read the meaning twice, recite 5 times looking, then Fade, Build and Recall. Before adding new ones, Chain everything you already know. Recite it in your sunnah or nafl routine time, out loud, and once before sleep. Day 11 onwards: only Chain, fixing whatever breaks.</p>
+<p class="mut">Note: in section 2 the khutbah opens with "Fa-l-ḥamdu" (17:111 in the muṣḥaf begins "wa quli l-ḥamdu"), so treat it as khutbah wording rather than a quotation of the whole āyah. Please check your pronunciation with a teacher or the original audio.</p>
+<button id="reset">Reset my progress</button></details>
+</main>
+<script>
+const S=["1 · Praise & Salawat","2 · Qur'an praise","3 · Khutbat al-Hajah"];
+const H=["Picture pairs: Allah brings good out of its opposite. Then thanks, then salawat: who the Prophet ﷺ is, who foretold him, who prayed for him, who was blessed through him.",
+"Two āyah-based praises: first what Allah does NOT have (son, partner, protector out of weakness), then what He sent: a straight Book.",
+"Our need → refuge → guidance → testimony → the Messenger's mission → best speech and guidance → warning → lead-in to the āyah."];
+// section, transliteration, English, Hindustani, words "arabic~en~hi"
+const D=[
+[0,"Al-ḥamdu lillāhi khāliqi l-wujūdi mina l-ʿadam","All praise is for Allah, Creator of existence from nothing","सारी तारीफ़ अल्लाह के लिए, जो कुछ न होने से वजूद पैदा करने वाला है","الْحَمْدُ~all praise~सारी तारीफ़|لِلَّهِ~is for Allah~अल्लाह के लिए|خَالِقِ~Creator of~पैदा करने वाला|الْوُجُودِ~existence~वजूद|مِنَ~from~से|الْعَدَمِ~nothingness~कुछ न होना"],
+[0,"wa jāʿili n-nūri mina ẓ-ẓulam","Maker of light from darkness","अंधेरों से रोशनी बनाने वाला","وَجَاعِلِ~and Maker of~और बनाने वाला|النُّورِ~the light~रोशनी|مِنَ~from~से|الظُّلَمِ~darkness~अंधेरे"],
+[0,"wa mukhriji ṣ-ṣabri mina l-alam","Bringer of patience out of pain","दर्द में से सब्र निकालने वाला","وَمُخْرِجِ~and Bringer out of~और निकालने वाला|الصَّبْرِ~patience~सब्र|مِنَ~from~से|الْأَلَمِ~pain~दर्द"],
+[0,"wa mulqī t-tawbati ʿalā n-nadam","Bestower of repentance upon regret","पछतावे पर तौबा डालने वाला","وَمُلْقِي~and Bestower of~और डालने वाला|التَّوْبَةِ~repentance~तौबा|عَلَى~upon~पर|النَّدَمِ~regret~पछतावा"],
+[0,"Fa-nashkuruhu ʿalā l-maṣāʾibi kamā nashkuruhu ʿalā n-niʿam","So we thank Him for trials as we thank Him for blessings","तो हम मुश्किलों पर भी उसका शुक्र करते हैं, जैसे नेमतों पर करते हैं","فَنَشْكُرُهُ~so we thank Him~तो हम उसका शुक्र करते हैं|عَلَى~for~पर|الْمَصَائِبِ~trials~मुश्किलें|كَمَا~just as~जैसे|نَشْكُرُهُ~we thank Him~हम उसका शुक्र करते हैं|عَلَى~for~पर|النِّعَمِ~blessings~नेमतें"],
+[0,"Wa nuṣallī ʿalā rasūlihi l-akram","And we send prayers upon His most noble Messenger","और हम उसके सबसे इज़्ज़त वाले रसूल पर दुरूद भेजते हैं","وَنُصَلِّي~and we send salawat~और हम दुरूद भेजते हैं|عَلَى~upon~पर|رَسُولِهِ~His Messenger~उसके रसूल|الْأَكْرَمِ~the most noble~सबसे इज़्ज़त वाले"],
+[0,"dhī sh-sharafi l-ashamm, wa n-nūri l-atamm","possessor of the highest honor and the most complete light","सबसे ऊँची शान और सबसे मुकम्मल नूर वाले","ذِي~possessor of~वाले|الشَّرَفِ~honor~शान|الْأَشَمِّ~the loftiest~सबसे ऊँची|وَالنُّورِ~and the light~और नूर|الْأَتَمِّ~most complete~सबसे मुकम्मल"],
+[0,"wa l-kitābi l-muḥkam","and the decisive Book","और पक्की, साफ़ किताब वाले","وَالْكِتَابِ~and the Book~और किताब|الْمُحْكَمِ~decisive, firm~पक्की और साफ़"],
+[0,"wa kamāli n-nabiyyīna wa l-khātam, sayyidi waladi Ādam","the perfection and seal of the prophets, master of the children of Adam","नबियों का कमाल और आख़िरी, आदम की औलाद के सरदार","وَكَمَالِ~and perfection of~और कमाल|النَّبِيِّينَ~the prophets~नबी|وَالْخَاتَمِ~and the seal~और आख़िरी मुहर|سَيِّدِ~master of~सरदार|وَلَدِ~children of~औलाद|آدَمَ~Adam~आदम"],
+[0,"alladhī bashshara bihi ʿĪsā bnu Maryam","of whom Jesus son of Mary gave glad tidings","जिनकी ख़ुशख़बरी ईसा इब्न मरयम ने दी","الَّذِي~the one who~वो जिनकी|بَشَّرَ~gave good news~ख़ुशख़बरी दी|بِهِ~of him~उनकी|عِيسَى~Jesus~ईसा|ابْنُ~son of~बेटे|مَرْيَمَ~Mary~मरयम"],
+[0,"wa daʿā li-baʿthatihi Ibrāhīmu ʿalayhi s-salām","and for whose sending Abraham (peace be upon him) prayed","और जिनके भेजे जाने की दुआ इब्राहीम अलैहिस्सलाम ने की","وَدَعَا~and prayed~और दुआ की|لِبَعْثَتِهِ~for his being sent~उनके भेजे जाने के लिए|إِبْرَاهِيمُ~Abraham~इब्राहीम|عَلَيْهِ~upon him~उन पर|السَّلَامُ~peace~सलाम"],
+[0,"ḥīna kāna yarfaʿu qawāʿida bayti llāhi l-muḥarram","while raising the foundations of the Sacred House of Allah","जब वो अल्लाह के पाक घर की बुनियादें उठा रहे थे","حِينَ~when~जब|كَانَ~he was~वो थे|يَرْفَعُ~raising~उठा रहे|قَوَاعِدَ~foundations~बुनियादें|بَيْتِ~House of~घर|اللَّهِ~Allah~अल्लाह|الْمُحَرَّمِ~the Sacred~पाक, हुरमत वाला"],
+[0,"Fa-ṣallā llāhu ʿalayhi wa sallama wa ʿalā atbāʿihi khayri l-umam","May Allah send peace and blessings on him and his followers, the best of nations","अल्लाह की रहमत और सलामती हो उन पर और उनके पीछे चलने वालों पर, जो सबसे बेहतर उम्मत हैं","فَصَلَّى~so may He bless~तो रहमत भेजे|اللَّهُ~Allah~अल्लाह|عَلَيْهِ~upon him~उन पर|وَسَلَّمَ~and give peace~और सलामती दे|وَعَلَى~and upon~और पर|أَتْبَاعِهِ~his followers~उनके पीछे चलने वाले|خَيْرِ~best of~सबसे बेहतर|الْأُمَمِ~nations~उम्मतें"],
+[0,"alladhīna bāraka llāhu bihim kāffata n-nās, al-ʿAraba minhum wa l-ʿAjam","through whom Allah blessed all humanity, Arab and non-Arab","जिनके ज़रिए अल्लाह ने सारे लोगों को बरकत दी, अरब हों या अजम","الَّذِينَ~those who~वो जो|بَارَكَ~blessed~बरकत दी|اللَّهُ~Allah~अल्लाह ने|بِهِمْ~through them~उनके ज़रिए|كَافَّةَ~all of~सारे|النَّاسِ~people~लोग|الْعَرَبَ~the Arabs~अरब|مِنْهُمْ~among them~उनमें से|وَالْعَجَمَ~and non-Arabs~और ग़ैर-अरब"],
+[1,"Fa-l-ḥamdu lillāhi lladhī lam yattakhidh waladan","So praise be to Allah, who has not taken a son","तो सारी तारीफ़ अल्लाह के लिए, जिसने कोई औलाद नहीं बनाई","فَالْحَمْدُ~so all praise~तो सारी तारीफ़|لِلَّهِ~is for Allah~अल्लाह के लिए|الَّذِي~who~जिसने|لَمْ~did not~नहीं|يَتَّخِذْ~take~बनाई|وَلَدًا~a son~औलाद"],
+[1,"wa lam yakun lahu sharīkun fī l-mulk","and has no partner in His kingdom","और बादशाही में उसका कोई साझेदार नहीं","وَلَمْ~and not~और नहीं|يَكُنْ~there is~है|لَهُ~for Him~उसका|شَرِيكٌ~a partner~साझेदार|فِي~in~में|الْمُلْكِ~the kingdom~बादशाही"],
+[1,"wa lam yakun lahu waliyyun mina dh-dhulli wa kabbirhu takbīrā","nor a protector out of weakness; and magnify Him greatly","न कमज़ोरी की वजह से उसका कोई मददगार है; और उसकी ख़ूब बड़ाई करो","وَلَمْ~and not~और नहीं|يَكُنْ~there is~है|لَهُ~for Him~उसका|وَلِيٌّ~a protector~मददगार|مِنَ~out of~की वजह से|الذُّلِّ~weakness~कमज़ोरी|وَكَبِّرْهُ~and magnify Him~और उसकी बड़ाई करो|تَكْبِيرًا~greatly~ख़ूब"],
+[1,"Wa-l-ḥamdu lillāhi lladhī anzala ʿalā ʿabdihi l-kitāb","Praise be to Allah who sent down the Book upon His servant","तारीफ़ अल्लाह के लिए, जिसने अपने बंदे पर किताब उतारी","وَالْحَمْدُ~and all praise~और सारी तारीफ़|لِلَّهِ~is for Allah~अल्लाह के लिए|الَّذِي~who~जिसने|أَنْزَلَ~sent down~उतारी|عَلَى~upon~पर|عَبْدِهِ~His servant~अपने बंदे|الْكِتَابَ~the Book~किताब"],
+[1,"wa lam yajʿal lahu ʿiwajā","and did not make in it any crookedness","और उसमें कोई टेढ़ नहीं रखी","وَلَمْ~and did not~और नहीं|يَجْعَلْ~make~रखी|لَهُ~in it~उसमें|عِوَجًا~any crookedness~कोई टेढ़"],
+[2,"Wa-l-ḥamdu lillāhi lladhī naḥmaduhu wa nastaʿīnuhu wa nastaghfiruh","Praise be to Allah: we praise Him, seek His help and His forgiveness","तारीफ़ अल्लाह के लिए: हम उसकी तारीफ़ करते, उससे मदद और माफ़ी माँगते हैं","وَالْحَمْدُ~and all praise~और सारी तारीफ़|لِلَّهِ~is for Allah~अल्लाह के लिए|الَّذِي~whom~जिसकी|نَحْمَدُهُ~we praise Him~हम तारीफ़ करते हैं|وَنَسْتَعِينُهُ~we seek His help~हम मदद माँगते हैं|وَنَسْتَغْفِرُهُ~we seek His forgiveness~हम माफ़ी माँगते हैं"],
+[2,"wa nuʾminu bihi wa natawakkalu ʿalayh","we believe in Him and rely upon Him","हम उस पर ईमान रखते और भरोसा करते हैं","وَنُؤْمِنُ~and we believe~और ईमान रखते हैं|بِهِ~in Him~उस पर|وَنَتَوَكَّلُ~and we rely~और भरोसा करते हैं|عَلَيْهِ~upon Him~उसी पर"],
+[2,"wa naʿūdhu billāhi min shurūri anfusinā wa min sayyiʾāti aʿmālinā","We seek refuge in Allah from the evils of our souls and our bad deeds","हम अपने नफ़्स की बुराइयों और बुरे कामों से अल्लाह की पनाह माँगते हैं","وَنَعُوذُ~and we seek refuge~और पनाह माँगते हैं|بِاللَّهِ~in Allah~अल्लाह की|مِنْ~from~से|شُرُورِ~the evils of~बुराइयाँ|أَنْفُسِنَا~our souls~हमारे नफ़्स|وَمِنْ~and from~और से|سَيِّئَاتِ~the bad of~बुरे|أَعْمَالِنَا~our deeds~हमारे काम"],
+[2,"Man yahdihi llāhu fa-lā muḍilla lah","Whomever Allah guides, none can misguide","जिसे अल्लाह हिदायत दे, उसे कोई भटका नहीं सकता","مَنْ~whoever~जिसे|يَهْدِهِ~He guides~हिदायत दे|اللَّهُ~Allah~अल्लाह|فَلَا~then no~तो नहीं|مُضِلَّ~one to misguide~भटकाने वाला|لَهُ~him~उसे"],
+[2,"wa man yuḍlil fa-lā hādiya lah","and whomever He leaves astray, none can guide","और जिसे वो भटकने दे, उसे कोई राह नहीं दिखा सकता","وَمَنْ~and whoever~और जिसे|يُضْلِلْ~He leaves astray~भटकने दे|فَلَا~then no~तो नहीं|هَادِيَ~guide~राह दिखाने वाला|لَهُ~for him~उसके लिए"],
+[2,"Wa nashhadu an lā ilāha illā llāhu waḥdahu lā sharīka lah","We bear witness there is no god but Allah alone, without partner","हम गवाही देते हैं कि अल्लाह के सिवा कोई माबूद नहीं, वो अकेला है, उसका कोई साझेदार नहीं","وَنَشْهَدُ~and we bear witness~और गवाही देते हैं|أَنْ~that~कि|لَا~no~नहीं|إِلَهَ~god~कोई माबूद|إِلَّا~except~सिवाय|اللَّهُ~Allah~अल्लाह|وَحْدَهُ~alone~अकेला|لَا~no~नहीं|شَرِيكَ~partner~साझेदार|لَهُ~for Him~उसका"],
+[2,"wa nashhadu anna Muḥammadan ʿabdu llāhi wa rasūluh","and that Muhammad is the servant and Messenger of Allah","और गवाही देते हैं कि मुहम्मद ﷺ अल्लाह के बंदे और रसूल हैं","وَنَشْهَدُ~and we bear witness~और गवाही देते हैं|أَنَّ~that~कि|مُحَمَّدًا~Muhammad~मुहम्मद|عَبْدُ~servant of~बंदे|اللَّهِ~Allah~अल्लाह|وَرَسُولُهُ~and His Messenger~और उसके रसूल"],
+[2,"arsalahu llāhu taʿālā bi-l-hudā wa dīni l-ḥaqq","Allah the Exalted sent him with guidance and the religion of truth","अल्लाह तआला ने उन्हें हिदायत और सच्चे दीन के साथ भेजा","أَرْسَلَهُ~sent him~उन्हें भेजा|اللَّهُ~Allah~अल्लाह ने|تَعَالَى~the Exalted~बुलंद|بِالْهُدَى~with guidance~हिदायत के साथ|وَدِينِ~and religion of~और दीन|الْحَقِّ~truth~सच्चा"],
+[2,"li-yuẓhirahu ʿalā d-dīni kullihi wa kafā billāhi shahīdā","to make it prevail over all religion; Allah suffices as Witness","ताकि उसे हर दीन पर ग़ालिब करे; और गवाह के तौर पर अल्लाह काफ़ी है","لِيُظْهِرَهُ~to make it prevail~ताकि उसे ग़ालिब करे|عَلَى~over~पर|الدِّينِ~religion~दीन|كُلِّهِ~all of it~सारे|وَكَفَى~and sufficient~और काफ़ी है|بِاللَّهِ~is Allah~अल्लाह|شَهِيدًا~as Witness~गवाह"],
+[2,"Fa-ṣallā llāhu ʿalayhi wa sallama taslīman kathīran kathīrā","May Allah send abundant peace and blessings upon him","उन पर अल्लाह की रहमत और बहुत-बहुत सलामती हो","فَصَلَّى~so may He bless~तो रहमत भेजे|اللَّهُ~Allah~अल्लाह|عَلَيْهِ~upon him~उन पर|وَسَلَّمَ~and give peace~और सलामती दे|تَسْلِيمًا~peace~सलामती|كَثِيرًا~abundant~बहुत|كَثِيرًا~abundant~बहुत"],
+[2,"Ammā baʿd; fa-inna aṣdaqa l-ḥadīthi kitābu llāh","To proceed: the truest speech is the Book of Allah","इसके बाद: सबसे सच्ची बात अल्लाह की किताब है","أَمَّا~as for~रही बात|بَعْدُ~what follows~इसके बाद की|فَإِنَّ~indeed~बेशक|أَصْدَقَ~the truest~सबसे सच्ची|الْحَدِيثِ~speech~बात|كِتَابُ~Book of~किताब|اللَّهِ~Allah~अल्लाह"],
+[2,"wa khayra l-hadyi hadyu Muḥammadin ṣallā llāhu ʿalayhi wa sallam","and the best guidance is the guidance of Muhammad ﷺ","और सबसे बेहतर तरीक़ा मुहम्मद ﷺ का तरीक़ा है","وَخَيْرَ~and the best~और सबसे बेहतर|الْهَدْيِ~guidance~तरीक़ा|هَدْيُ~guidance of~तरीक़ा|مُحَمَّدٍ~Muhammad~मुहम्मद|صَلَّى~may bless~रहमत भेजे|اللَّهُ~Allah~अल्लाह|عَلَيْهِ~him~उन पर|وَسَلَّمَ~and give peace~और सलामती"],
+[2,"wa inna sharra l-umūri muḥdathātuhā","The worst matters are the newly invented ones","और सबसे बुरे काम वो हैं जो (दीन में) नए गढ़े गए","وَإِنَّ~and indeed~और बेशक|شَرَّ~the worst of~सबसे बुरे|الْأُمُورِ~matters~काम|مُحْدَثَاتُهَا~are the invented ones~नए गढ़े हुए"],
+[2,"wa inna kulla muḥdathatin bidʿah","every newly invented matter is an innovation","हर नई गढ़ी हुई चीज़ बिदअत है","وَإِنَّ~and indeed~और बेशक|كُلَّ~every~हर|مُحْدَثَةٍ~invented matter~नई गढ़ी चीज़|بِدْعَةٌ~is innovation~बिदअत है"],
+[2,"wa kulla bidʿatin ḍalālah","every innovation is misguidance","हर बिदअत गुमराही है","وَكُلَّ~and every~और हर|بِدْعَةٍ~innovation~बिदअत|ضَلَالَةٌ~is misguidance~गुमराही है"],
+[2,"wa kulla ḍalālatin fī n-nār","and every misguidance is in the Fire","और हर गुमराही आग में है","وَكُلَّ~and every~और हर|ضَلَالَةٍ~misguidance~गुमराही|فِي~in~में|النَّارِ~the Fire~आग"],
+[2,"Yaqūlu llāhu ʿazza wa jalla fī kitābihi l-karīm","Allah, Mighty and Majestic, says in His Noble Book","अल्लाह अज़्ज़ व जल्ल अपनी इज़्ज़त वाली किताब में फ़रमाता है","يَقُولُ~says~फ़रमाता है|اللَّهُ~Allah~अल्लाह|عَزَّ~Mighty~ज़बरदस्त|وَجَلَّ~and Majestic~और शान वाला|فِي~in~में|كِتَابِهِ~His Book~अपनी किताब|الْكَرِيمِ~the Noble~इज़्ज़त वाली"],
+[2,"baʿda an aqūla: aʿūdhu billāhi mina sh-shayṭāni r-rajīm","after I say: I seek refuge in Allah from Satan, the accursed","मेरे ये कहने के बाद: मैं धुत्कारे हुए शैतान से अल्लाह की पनाह लेता हूँ","بَعْدَ~after~बाद|أَنْ~that~कि|أَقُولَ~I say~मैं कहूँ|أَعُوذُ~I seek refuge~पनाह लेता हूँ|بِاللَّهِ~in Allah~अल्लाह की|مِنَ~from~से|الشَّيْطَانِ~Satan~शैतान|الرَّجِيمِ~the accursed~धुत्कारा हुआ"]
+];
+const P=D.map(d=>({s:d[0],t:d[1],e:d[2],u:d[3],w:d[4].split("|").map(x=>x.split("~"))}));
+const ar=p=>p.w.map(w=>w[0]).join(" ");
+const $=i=>document.getElementById(i);
+let st={i:0,m:0,hi:false,tr:true,k:{},ab:{},fix:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem("khutbah")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("khutbah",JSON.stringify(st))}catch(e){}};
+const MODES=["Understand","Fade","Build","Recall","Chain"];
+let lvl=1,shown="";
+function burst(x,y,n=26,r=420){for(let i=0;i<n;i++){const s=document.createElement("span");s.className="spk";s.textContent=["✨","⭐","🌙","💫","🌸"][i%5];s.style.left=x!=null?x+"px":"50%";s.style.top=y!=null?y+"px":"55%";s.style.setProperty("--x",(Math.random()-.5)*r+"px");s.style.setProperty("--y",(Math.random()-.6)*r+"px");document.body.append(s);setTimeout(()=>s.remove(),1000)}}
+for(let i=0;i<40;i++){const s=document.createElement("i");s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s`;document.getElementById("sky").append(s)}
+function el(tag,txt,cls,fn){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+const mean=p=>st.hi?p.u:p.e;
+function line(p,hide){const d=el("div",null,"ar");d.lang="ar";p.w.forEach((w,j)=>{const s=el("span",w[0],"w");if(hide&&hide(j))s.classList.add("hid");s.onclick=()=>{if(!s.classList.contains("hid"))return;const b=s.getBoundingClientRect();s.classList.remove("hid");s.classList.add("shown");burst(b.x+b.width/2-10,b.y+b.height/2-10,12,150)};d.append(s," ")});return d}
+function go(i){stop();st.i=Math.max(0,Math.min(P.length-1,i));lvl=1;render()}
+function render(){
+ const p=P[st.i],S_=$("stage");S_.innerHTML="";
+ const n_=Object.keys(st.k).length;$("prog").textContent=`${n_} of ${P.length} known ⭐`;$("fill").style.width=n_/P.length*100+"%";
+ if(shown!=st.i+"-"+st.m){shown=st.i+"-"+st.m;S_.classList.remove("pop");void S_.offsetWidth;S_.classList.add("pop")}
+ $("secs").replaceChildren(...S.map((n,j)=>el("button",n,p.s==j?"on":"",()=>go(P.findIndex(x=>x.s==j)))));
+ $("dots").replaceChildren(...P.map((x,j)=>el("button",j+1,"dot"+(st.k[j]?" k":"")+(j==st.i?" cur":""),()=>go(j))));
+ $("modes").replaceChildren(...MODES.map((n,j)=>el("button",n,st.m==j?"on":"",()=>{st.m=j;lvl=1;render()})));
+ $("lang").textContent=st.hi?"Meaning: हिन्दुस्तानी":"Meaning: English";$("tr").className=st.tr?"on":"";
+ const dc=$("dots").children[st.i],dw=$("dots");dw.scrollLeft+=dc.getBoundingClientRect().left-dw.getBoundingClientRect().left-dw.clientWidth/2;
+ $("got").textContent=st.k[st.i]?"Known ✓ (undo)":"I know this ✓";
+ const head=el("div",`Phrase ${st.i+1} of ${P.length}`,"mut");S_.append(head);
+ const tr=()=>st.tr&&S_.append(el("p",p.t,"mut"));
+ if(st.m==0){
+  const l=line(p),g=el("p","Tap any word to see its meaning.","mut");g.style.textAlign="center";
+  [...l.children].forEach((s,j)=>s.onclick=()=>{[...l.children].forEach(x=>x.classList.remove("sel"));s.classList.add("sel");g.textContent=p.w[j][0]+"  =  "+p.w[j][st.hi?2:1]});
+  S_.append(l,g);tr();S_.append(el("p",mean(p)),el("p","The flow: "+H[p.s],"mut"));
+ }else if(st.m==1){
+  const hide=j=>lvl==1?j%3==1:lvl==2?j%2==0||p.w.length<3:lvl==3?j>0:true;
+  S_.append(line(p,hide),el("p",mean(p)));
+  const r=el("div",null,"row");["Few hidden","Half","First word only","All hidden"].forEach((n,j)=>r.append(el("button",n,lvl==j+1?"on":"",()=>{lvl=j+1;render()})));
+  S_.append(r,el("p","Recite aloud, then tap a covered word to check.","mut"));
+ }else if(st.m==2){
+  S_.append(el("p",mean(p)));
+  const out=el("div","","ar"),bank=el("div",null,"row bank"),msg=el("p","Tap the words in order.","mut");let n=0;
+  p.w.map(w=>w[0]).map(w=>[Math.random(),w]).sort((a,b)=>a[0]-b[0]).forEach(([,w])=>{const b=el("button",w);b.onclick=()=>{
+   if(w==p.w[n][0]){out.textContent+=w+" ";b.remove();n++;if(n==p.w.length){msg.textContent="🎉 Māshā’Allāh, complete! Now say it once without looking.";burst()}}
+   else{b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),600)}};bank.append(b)});
+  S_.append(out,bank,msg);
+ }else if(st.m==3){
+  S_.append(el("p",mean(p)),el("p","Say the Arabic from the meaning, then check.","mut"));
+  const box=el("div");S_.append(box,el("button","Show answer",null,e=>{box.replaceChildren(line(p),el("p",p.t,"mut"));e.target.remove();
+   const r=el("div",null,"row");r.append(el("button","I got it",null,()=>{st.k[st.i]=1;burst();go(st.i+1)}),el("button","Again",null,()=>{delete st.k[st.i];render()}));S_.append(r)}));
+ }else{
+  const first=P.findIndex(x=>x.s==p.s),count=P.filter(x=>x.s==p.s).length;let n=0;
+  head.textContent=`Chain: ${S[p.s]}. Recite each phrase, then reveal it.`;
+  const box=el("div"),b=el("button","Reveal first phrase","on",()=>{const q=P[first+n],l=line(q);l.style.cursor="pointer";const k=first+n;box.append(l,el("div",mean(q),"mut"),el("button","▶",null,()=>play(k)));n++;b.textContent=n<count?"Reveal next":"Section complete ✓";b.disabled=n>=count;if(n==count)burst()});
+  S_.append(box,b);
+ }
+ const t=tm(st.i);$("ab").textContent=`Phrase ${st.i+1}: ${t[0].toFixed(1)}s → ${t[1].toFixed(1)}s`;
+ save();
+}
+$("prev").onclick=()=>go(st.i-1);$("next").onclick=()=>go(st.i+1);
+$("got").onclick=()=>{if(st.k[st.i])delete st.k[st.i];else{st.k[st.i]=1;burst()}render()};
+$("lang").onclick=()=>{st.hi=!st.hi;render()};$("tr").onclick=()=>{st.tr=!st.tr;render()};
+let armed=false;$("reset").onclick=e=>{if(!armed){armed=true;e.target.textContent="Tap again to confirm";return}st.k={};armed=false;e.target.textContent="Reset my progress";render()};
+const TIMES=[[0.21,2.47],[3.1,4.65],[5.19,6.87],[7.32,9.08],[9.81,13.02],[13.54,15.42],[15.32,17.32],[17.8,19.17],[19.13,22.81],[23.08,25.17],[25.04,27.72],[27.97,30.81],[31.29,34.93],[35.33,38.81],[39.41,42.0],[41.73,43.71],[43.91,47.02],[47.54,50.55],[50.28,51.89],[52.39,55.66],[56.02,58.15],[58.34,62.23],[62.66,64.52],[64.44,66.26],[66.63,70.08],[70.42,73.05],[73.3,76.04],[76.16,79.56],[80.07,83.56],[83.78,85.96],[86.24,89.56],[89.87,91.93],[91.91,93.7],[93.63,95.03],[95.35,96.9],[97.41,99.69],[99.67,102.6]];
+const au=$("au");let loop=false,end=null,from=0,slow=false;
+const tm=i=>st.fix[i]||TIMES[i];
+function stop(){end=null;au.pause()}
+function start(a,b){from=a;end=b;au.currentTime=a;au.playbackRate=slow?0.75:1;au.play().catch(()=>{end=null})}
+const play=i=>start(...tm(i));
+function tick(){if(end!=null&&(au.currentTime>=end||au.ended)){if(loop){au.currentTime=from;au.play().catch(()=>{})}else stop()}requestAnimationFrame(tick)}
+tick();
+au.onplay=()=>document.body.classList.add("playing");au.onpause=()=>document.body.classList.remove("playing");
+$("pl").onclick=()=>play(st.i);
+$("pc").onclick=()=>start(tm(P.findIndex(x=>x.s==P[st.i].s))[0],tm(st.i)[1]);
+$("lp").onclick=()=>{loop=!loop;$("lp").textContent="Repeat: "+(loop?"on":"off");$("lp").className=loop?"on":""};
+$("sp").onclick=()=>{slow=!slow;$("sp").textContent="Speed: "+(slow?"0.75×":"1×");au.playbackRate=slow?0.75:1};
+$("a").onclick=()=>{const t=au.currentTime,b=tm(st.i)[1];stop();st.fix[st.i]=[t,b>t?b:Math.min(102.6,t+3)];render()};
+$("b").onclick=()=>{const t=au.currentTime,a=tm(st.i)[0];stop();if(t>a){st.fix[st.i]=[a,t];render()}};
+$("rs").onclick=()=>{delete st.fix[st.i];render()};
+render();
+fetch("audio.mp3").then(r=>r.blob()).then(b=>au.src=URL.createObjectURL(b));
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
